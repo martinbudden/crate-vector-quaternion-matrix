@@ -7,7 +7,7 @@
 // x.sqrt()
 // x.sin_cos()
 // x.sin(), x.cos(), x.tan()
-// x.asin(), x.acos(), x.atan(), x.atan2()
+// x.asin(), x.acos(), x.atan(), y.atan2(x)
 // x.ceil(), x.floor(), x.round(), x.trunc(), x.fract()
 // x.exp(), x.exp2(), x.exp_m1()
 // x.ln(), x.log2(), x.log10(), x.log()
@@ -56,10 +56,11 @@ pub trait MathMethods: Sized {
     /// Calculates the arccosine of a value.
     #[must_use]
     fn acos(self) -> Self;
-    /// Calculates the four-quadrant arctangent of `self / y`.
-    /// Returns the angle in radians corresponding to the Cartesian coordinates `(y, self)`.
+    // atan2 convention: y.atan2(x) = atan2(y, x) ~= atan(y/x)
+    /// Calculates the four-quadrant arctangent of `self / x`.
+    /// Returns the angle in radians corresponding to the Cartesian coordinates `(x, self)`.
     #[must_use]
-    fn atan2(self, y: Self) -> Self;
+    fn atan2(self, x: Self) -> Self;
     /// Calculates the arctangent of a value.
     #[must_use]
     fn atan(self) -> Self;
@@ -121,8 +122,8 @@ impl MathMethods for f32 {
         self.acos()
     }
     #[inline(always)]
-    fn atan2(self, y: Self) -> Self {
-        self.atan2(y)
+    fn atan2(self, x: Self) -> Self {
+        self.atan2(x)
     }
     #[inline(always)]
     fn atan(self) -> Self {
@@ -265,9 +266,9 @@ impl MathMethods for f32 {
         libm::acosf(self)
     }
     #[inline(always)]
-    // note: atan2(x, y) = x.atan2(y)
-    fn atan2(self, y: Self) -> Self {
-        libm::atan2f(self, y)
+    // atan2 convention: y.atan2(x) = atan2(y, x) ~= atan(y/x)
+    fn atan2(self, x: Self) -> Self {
+        libm::atan2f(self, x)
     }
     #[inline(always)]
     fn atan(self) -> Self {
@@ -357,9 +358,9 @@ impl MathMethods for f64 {
         libm::acos(self)
     }
     #[inline(always)]
-    // note: atan2(x, y) = x.atan2(y)
-    fn atan2(self, y: Self) -> Self {
-        libm::atan2(self, y)
+    // atan2 convention: y.atan2(x) = atan2(y, x) ~= atan(y/x)
+    fn atan2(self, x: Self) -> Self {
+        libm::atan2(self, x)
     }
     #[inline(always)]
     fn atan(self) -> Self {

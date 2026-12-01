@@ -21,6 +21,7 @@ categories = [
 rustc_version = "0.4.1"
 
 [features]
+#default = ["std"]
 default = ["libm"]
 #default = ["libm", "uom"]
 #default = ["libm", "align", "simd"]
