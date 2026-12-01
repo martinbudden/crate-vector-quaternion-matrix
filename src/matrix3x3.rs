@@ -664,13 +664,9 @@ where
     /// ```
     #[inline]
     pub fn is_symmetric(self, epsilon: T) -> bool {
-        if (self.a[Self::M12] - self.a[Self::M21]).abs() > epsilon
+        !((self.a[Self::M12] - self.a[Self::M21]).abs() > epsilon
             || (self.a[Self::M13] - self.a[Self::M31]).abs() > epsilon
-            || (self.a[Self::M23] - self.a[Self::M32]).abs() > epsilon
-        {
-            return false;
-        }
-        true
+            || (self.a[Self::M23] - self.a[Self::M32]).abs() > epsilon)
     }
 }
 

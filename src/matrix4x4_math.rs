@@ -221,45 +221,25 @@ impl Matrix4x4Math for f32 {
         }
     }
 
-    /*
-    #[inline]
-    fn m4x4_mul(this: Matrix4x4<Self>, other: Matrix4x4<Self>) -> Matrix4x4<Self> {
-        let mut ret = [0.0; 16];
-
-        // Explicitly tell the compiler we are working with fixed 4-element chunks
-        for i in 0..4 {
-            let col = &this.a[i * 4..(i * 4) + 4];
-            for j in 0..4 {
-                // By using a local sum and fixed indices,
-                // LLVM can more easily unroll this into SIMD 'Multiply-Add' instructions.
-                ret[i + j*4] = col[0] * other.a[i]
-                    + col[1] * other.a[i + 4]
-                    + col[2] * other.a[i + 8]
-                    + col[3] * other.a[i + 12];
-            }
-        }
-        Matrix4x4 { a: ret }
-    }*/
-
     // **** Mul ****
 
     #[inline(always)]
     fn m4x4_mul(this: Matrix4x4<Self>, other: Matrix4x4<Self>) -> Matrix4x4<Self> {
         let mut ret = [0.0; 16];
 
-        // i iterates through the COLUMNS of the result (and columns of 'other')
-        for i in 0..4 {
+        // ii iterates through the COLUMNS of the result (and columns of 'other')
+        for ii in 0..4 {
             // Extract column i from 'other' (since it is column-major)
-            let other_col = &other.a[i * 4..(i * 4) + 4];
+            let other_col = &other.a[ii * 4..(ii * 4) + 4];
 
             // j iterates through the ROWS of the result
-            for j in 0..4 {
+            for jj in 0..4 {
                 // Compute dot product of row j from 'this' and column i from 'other'
                 // Row j elements in column-major: M1j (j), M2j (j+4), M3j (j+8), M4j (j+12)
-                ret[i * 4 + j] = this.a[j] * other_col[0]
-                    + this.a[j + 4] * other_col[1]
-                    + this.a[j + 8] * other_col[2]
-                    + this.a[j + 12] * other_col[3];
+                ret[ii * 4 + jj] = this.a[jj] * other_col[0]
+                    + this.a[jj + 4] * other_col[1]
+                    + this.a[jj + 8] * other_col[2]
+                    + this.a[jj + 12] * other_col[3];
             }
         }
         Matrix4x4 { a: ret }
@@ -549,15 +529,15 @@ impl Matrix4x4Math for f64 {
         let mut ret = [0.0; 16];
 
         // Explicitly tell the compiler we are working with fixed 4-element chunks
-        for i in 0..4 {
-            let row = &this.a[i * 4..(i * 4) + 4];
-            for j in 0..4 {
+        for ii in 0..4 {
+            let row = &this.a[ii * 4..(ii * 4) + 4];
+            for jj in 0..4 {
                 // By using a local sum and fixed indices,
                 // LLVM can more easily unroll this into SIMD 'Multiply-Add' instructions.
-                ret[i * 4 + j] = row[M11] * other.a[j]
-                    + row[M12] * other.a[j + 4]
-                    + row[M13] * other.a[j + 8]
-                    + row[M14] * other.a[j + 12];
+                ret[ii * 4 + jj] = row[M11] * other.a[jj]
+                    + row[M12] * other.a[jj + 4]
+                    + row[M13] * other.a[jj + 8]
+                    + row[M14] * other.a[jj + 12];
             }
         }
         Matrix4x4 { a: ret }

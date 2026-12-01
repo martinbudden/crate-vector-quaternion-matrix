@@ -18,8 +18,8 @@ mod tests {
         let mut max_abs_x = 0.0_f32;
         let mut max_rel_x = 0.0_f32;
 
-        for i in 0..=SAMPLES {
-            let x = MAX_X * (i as f32 / SAMPLES as f32);
+        for ii in 0..=SAMPLES {
+            let x = MAX_X * (ii as f32 / SAMPLES as f32);
             let reference = x.sin();
             let approx = sin_approx_f32(x);
             let abs_error = (approx - reference).abs();
@@ -57,8 +57,8 @@ mod tests {
         let mut max_abs_x = 0.0_f32;
         let mut max_rel_x = 0.0_f32;
 
-        for i in 0..=SAMPLES {
-            let x = MAX_X * (i as f32 / SAMPLES as f32);
+        for ii in 0..=SAMPLES {
+            let x = MAX_X * (ii as f32 / SAMPLES as f32);
             let reference = x.cos();
             let approx = cos_approx_f32(x);
             let abs_error = (approx - reference).abs();
@@ -101,11 +101,11 @@ mod tests {
 
         let mut count = 0usize;
 
-        for i in 0..=SAMPLES {
-            let x = -RANGE + 2.0 * RANGE * (i as f32 / SAMPLES as f32);
+        for ii in 0..=SAMPLES {
+            let x = -RANGE + 2.0 * RANGE * (ii as f32 / SAMPLES as f32);
 
-            for j in 0..=SAMPLES {
-                let y = -RANGE + 2.0 * RANGE * (j as f32 / SAMPLES as f32);
+            for jj in 0..=SAMPLES {
+                let y = -RANGE + 2.0 * RANGE * (jj as f32 / SAMPLES as f32);
                 if x.abs() < EXCLUSION_SQUARE && y.abs() < EXCLUSION_SQUARE {
                     continue;
                 }
@@ -164,9 +164,9 @@ mod tests {
         let mut max_abs_x = 0.0_f32;
         let mut max_rel_x = 0.0_f32;
 
-        for i in 0..=SAMPLES {
+        for ii in 0..=SAMPLES {
             // Logarithmically distributed inputs: 1e-6 to 1e6.
-            let t = i as f32 / SAMPLES as f32;
+            let t = ii as f32 / SAMPLES as f32;
             let exponent = MIN_EXP + t * (MAX_EXP - MIN_EXP);
             let x = 10.0_f32.powf(exponent);
 
@@ -216,9 +216,9 @@ mod tests {
         let mut max_abs_x = 0.0_f32;
         let mut max_rel_x = 0.0_f32;
 
-        for i in 0..=SAMPLES {
+        for ii in 0..=SAMPLES {
             // Logarithmically distributed inputs: 1e-6 to 1e6.
-            let t = i as f32 / SAMPLES as f32;
+            let t = ii as f32 / SAMPLES as f32;
             let exponent = MIN_EXP + t * (MAX_EXP - MIN_EXP);
             let x = 10.0_f32.powf(exponent);
 

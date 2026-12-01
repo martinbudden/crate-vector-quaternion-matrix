@@ -158,14 +158,10 @@ where
     /// assert!(!q.is_approx(r, 1e-5));
     /// ```
     pub fn is_approx(self, other: UnitQuaternion<T>, epsilon: T) -> bool {
-        if (self.q.w - other.q.w).abs() > epsilon
+        !((self.q.w - other.q.w).abs() > epsilon
             || (self.q.x - other.q.x).abs() > epsilon
             || (self.q.y - other.q.y).abs() > epsilon
-            || (self.q.z - other.q.z).abs() > epsilon
-        {
-            return false;
-        }
-        true
+            || (self.q.z - other.q.z).abs() > epsilon)
     }
 }
 

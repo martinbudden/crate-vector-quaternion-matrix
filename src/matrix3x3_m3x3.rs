@@ -369,11 +369,7 @@ where
     /// ```
     #[inline]
     fn neg(self) -> Self {
-        let mut ret = self;
-        for ii in 0..9 {
-            ret.a[ii] = -ret.a[ii];
-        }
-        ret
+        Self { a: self.a.map(Matrix3x3::neg) }
     }
 }
 
@@ -553,11 +549,7 @@ impl Mul<Matrix3x3xM3x3<f32>> for f32 {
     /// ```
     #[inline]
     fn mul(self, other: Matrix3x3xM3x3<f32>) -> Matrix3x3xM3x3<f32> {
-        let mut ret = other;
-        for ii in 0..9 {
-            ret.a[ii] *= self;
-        }
-        ret
+        Matrix3x3xM3x3 { a: other.a.map(|x| x * self) }
     }
 }
 
@@ -574,11 +566,7 @@ impl Mul<Matrix3x3xM3x3<f64>> for f64 {
     /// ```
     #[inline]
     fn mul(self, other: Matrix3x3xM3x3<f64>) -> Matrix3x3xM3x3<f64> {
-        let mut ret = other;
-        for ii in 0..9 {
-            ret.a[ii] *= self;
-        }
-        ret
+        Matrix3x3xM3x3 { a: other.a.map(|x| x * self) }
     }
 }
 
@@ -601,11 +589,7 @@ where
     /// ```
     #[inline]
     fn mul(self, other: T) -> Self {
-        let mut ret = self;
-        for ii in 0..9 {
-            ret.a[ii] = ret.a[ii] * other;
-        }
-        ret
+        Self { a: self.a.map(|x| x * other) }
     }
 }
 
@@ -882,11 +866,7 @@ where
     #[inline]
     #[must_use]
     pub fn abs(self) -> Self {
-        let mut ret = self;
-        for ii in 0..9 {
-            ret.a[ii] = ret.a[ii].abs();
-        }
-        ret
+        Self { a: self.a.map(Matrix3x3::abs) }
     }
 
     /// Set all elements of the matrix to their absolute values.

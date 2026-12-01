@@ -368,8 +368,8 @@ impl<T> M4x4UpperTriangle<T> {
         T: Copy + Add<Output = T> + Mul<Output = T>,
     {
         let mut sum = self.a[0] * self.a[0];
-        for i in 1..Self::SIZE {
-            sum = sum + self.a[i] * self.a[i];
+        for item in self.a.iter().take(Self::SIZE).skip(1) {
+            sum = sum + *item * *item;
         }
 
         sum
