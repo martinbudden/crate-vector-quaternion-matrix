@@ -1,6 +1,6 @@
 [package]
 name = "vqm"
-version = "0.1.21"
+version = "0.1.22"
 edition = "2024"
 rust-version = "1.89"
 authors = ["Martin Budden"]
@@ -24,6 +24,7 @@ rustc_version = "0.4.1"
 #default = ["std"]
 default = ["libm"]
 #default = ["libm", "uom"]
+#default = ["libm", "align"]
 #default = ["libm", "align", "simd"]
 std = ["num-traits/std", "derive_more/std"]
 libm = ["dep:libm", "num-traits/libm"]
