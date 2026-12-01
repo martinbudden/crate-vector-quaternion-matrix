@@ -1,10 +1,16 @@
 use vqm::{Quaternion, Quaternionf32, UnitQuaternionf32, Vector3f32};
 
 const _: () = assert!(size_of::<Quaternion<f32>>() == 16);
+#[cfg(not(feature = "align"))]
 const _: () = assert!(align_of::<Quaternion<f32>>() == 4);
+#[cfg(feature = "align")]
+const _: () = assert!(align_of::<Quaternion<f32>>() == 16);
 
 const _: () = assert!(size_of::<Quaternion<f64>>() == 32);
+#[cfg(not(feature = "align"))]
 const _: () = assert!(align_of::<Quaternion<f64>>() == 8);
+#[cfg(feature = "align")]
+const _: () = assert!(align_of::<Quaternion<f64>>() == 16);
 
 #[cfg(test)]
 mod tests {

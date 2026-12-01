@@ -4,10 +4,16 @@ use vqm::{Matrix2x2, Matrix2x2f32, Vector2};
 // **** Align
 
 const _: () = assert!(size_of::<Matrix2x2<f32>>() == 16);
+#[cfg(not(feature = "align"))]
 const _: () = assert!(align_of::<Matrix2x2<f32>>() == 4);
+#[cfg(feature = "align")]
+const _: () = assert!(align_of::<Matrix2x2<f32>>() == 16);
 
 const _: () = assert!(size_of::<Matrix2x2<f64>>() == 32);
+#[cfg(not(feature = "align"))]
 const _: () = assert!(align_of::<Matrix2x2<f64>>() == 8);
+#[cfg(feature = "align")]
+const _: () = assert!(align_of::<Matrix2x2<f64>>() == 16);
 
 #[cfg(test)]
 mod tests {
